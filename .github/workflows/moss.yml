@@ -1,10 +1,13 @@
 name: CI Testing on Moss local runner
 
+# Disabled: the moss runner was removed. Before enabling this again, fix the job's `if`: it does not
+# skip fork PRs (compare github.event.pull_request.head.repo.full_name instead).
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
+#  push:
+#    branches: [main, develop]
+#  pull_request:
+#    branches: [main]
 
 jobs:
   build:
